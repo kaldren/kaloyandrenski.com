@@ -12,12 +12,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="public/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="public/android-chrome-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="public/android-chrome-512x512.png">
-  <link rel="stylesheet" href="public/styles.css?v=2">
-  <link rel="stylesheet" href="public/scifi.css?v=2">
+  <link rel="stylesheet" href="public/styles.css?v=3">
+  <link rel="stylesheet" href="public/scifi.css?v=3">
   <script>
     // Decide before first paint whether the intro video plays: every time the
     // homepage is opened directly (including a reload), but not when arriving
-    // from another page of this site, under reduced motion, or with ?nointro.
+    // from another page of this site, under reduced motion, with data saver
+    // on or on a 2G-class connection, or with ?nointro.
     (function () {
       try {
         var skip = /[?&]nointro\b/.test(location.search);
@@ -25,17 +26,19 @@
         var reload = performance.getEntriesByType('navigation')[0];
         if (reload && reload.type === 'reload') internal = false;
         var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!skip && !internal && !still) document.documentElement.classList.add('intro-on');
+        var net = navigator.connection;
+        var lite = !!net && (net.saveData || /2g/.test(net.effectiveType || ''));
+        if (!skip && !internal && !still && !lite) document.documentElement.classList.add('intro-on');
       } catch (e) { /* no intro */ }
     })();
   </script>
-  <script src="public/scifi.js?v=2" defer></script>
+  <script src="public/scifi.js?v=3" defer></script>
 </head>
 
 <body class="theme-scifi">
   <div class="intro" id="intro" role="region" aria-label="Intro video">
-    <video class="intro__video" data-src="public/intro.mp4" poster="public/intro-poster.jpg" playsinline
-      preload="auto" aria-label="Kaloyan Drenski in front of glowing circuit traces"></video>
+    <video class="intro__video" data-src="public/intro.mp4?v=3" poster="public/intro-poster.jpg?v=3" playsinline
+      preload="none" aria-label="Kaloyan Drenski in front of glowing circuit traces"></video>
     <div class="intro__hud" aria-hidden="true">
       <span class="intro__rec" data-intro-status>Awaiting input</span>
       <span>KD-01 // agentic node</span>
@@ -45,7 +48,7 @@
         <span class="intro__start-icon" aria-hidden="true"></span>
         <span class="intro__start-label">Initialize</span>
       </button>
-      <p class="intro__hint">Sound on &middot; 6 seconds</p>
+      <p class="intro__hint">Sound on &middot; 10 seconds</p>
     </div>
     <div class="intro__controls">
       <button class="intro__btn intro__btn--sound" type="button" data-intro-sound aria-pressed="true">Sound on</button>

@@ -2,6 +2,12 @@
 
 All notable changes to kaloyandrenski.com are documented in this file. Entries are grouped by date, newest first, and cover feature-level additions and changes — not every commit.
 
+## 2026-11-29
+
+### Changed
+- **New intro video** — the homepage intro is now a new 10-second video, with a matching still frame behind the "Initialize" button.
+- **Lighter intro** — the intro video is now compressed to a third of its size (1.9 MB) with no visible loss, and only downloads when a visitor clicks "Initialize", so skipping it costs nothing. Visitors with data saver on or a very slow connection go straight to the site.
+
 ## 2026-11-28
 
 ### Added

@@ -67,9 +67,14 @@
 
     // The video waits on its first frame until the visitor clicks. Because
     // the click is a user gesture, browsers let it play with sound.
+    // The file is only requested here, so visitors who skip never download
+    // it. It's encoded with its index at the front, so it starts playing
+    // after the first few hundred KB and streams the rest.
     start.addEventListener('click', () => {
       intro.classList.add('intro--playing');
-      status.textContent = 'Uplink established';
+      status.textContent = 'Establishing uplink…';
+      video.addEventListener('playing', () => { status.textContent = 'Uplink established'; }, { once: true });
+      if (!video.getAttribute('src')) video.src = video.dataset.src;
       setMuted(false);
       video.play().catch(() => {
         // Some browsers still refuse sound (e.g. iOS silent mode): play muted.
@@ -85,7 +90,6 @@
       if (e.key === 'Escape') finishIntro();
     });
 
-    video.src = video.dataset.src; // start buffering while the visitor reads the gate
     start.focus({ preventScroll: true });
   }
 
