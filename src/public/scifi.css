@@ -170,7 +170,8 @@ body.theme-scifi {
 }
 
 /* corner brackets */
-.hero__frame::before {
+.hero__frame::before,
+.ade__frame::before {
   --bracket: var(--color-syntax-function);
   content: "";
   position: absolute;
@@ -414,6 +415,129 @@ body.theme-scifi {
 
 .theme-scifi .cert-card__dates {
   color: var(--color-syntax-comment);
+}
+
+/* ---------- Squadstorm (the ADE section) ---------- */
+
+.ade__layout {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.ade__intro {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.ade__link {
+  justify-self: start;
+}
+
+.ade__lead {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-lg);
+  color: var(--color-secondary);
+}
+
+.ade__flow-title {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-lg);
+}
+
+/* the steps hang off one trace, like nodes on the background circuit */
+.ade__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ade__step {
+  position: relative;
+  padding: 0 0 var(--space-4) var(--space-6);
+  color: color-mix(in srgb, var(--color-code-text) 78%, var(--color-void-panel));
+}
+
+.ade__step:last-child {
+  padding-bottom: 0;
+}
+
+.ade__step strong {
+  color: var(--color-syntax-type);
+}
+
+.ade__step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-2);
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: 50%;
+  background-color: var(--color-syntax-type);
+  box-shadow: 0 0 10px var(--color-syntax-type);
+}
+
+.ade__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--space-1) - 1px);
+  top: var(--space-6);
+  bottom: 0;
+  width: 1px;
+  background-color: color-mix(in srgb, var(--color-syntax-type) 45%, transparent);
+}
+
+.ade__frame {
+  position: relative;
+  display: block;
+  padding: var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--color-neon-blue) 45%, transparent);
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--color-void-panel) 70%, transparent);
+  box-shadow:
+    0 0 96px color-mix(in srgb, var(--color-neon-violet) 28%, transparent),
+    0 0 32px color-mix(in srgb, var(--color-neon-blue) 22%, transparent);
+  overflow: hidden;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.ade__frame:hover {
+  border-color: color-mix(in srgb, var(--color-syntax-function) 70%, transparent);
+  box-shadow:
+    0 0 96px color-mix(in srgb, var(--color-neon-violet) 40%, transparent),
+    0 0 40px color-mix(in srgb, var(--color-syntax-function) 30%, transparent);
+}
+
+/* Phones crop to the sidebar and the first agents, so the window stays readable. */
+.ade__shot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: left top;
+}
+
+@media (min-width: 768px) {
+  .ade__intro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-12);
+  }
+
+  .ade__shot {
+    aspect-ratio: auto;
+  }
+}
+
+/* story beside the window, so the whole section fits on one screen */
+@media (min-width: 1024px) {
+  .ade__layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+    align-items: center;
+  }
+
+  .ade__intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- Footer ---------- */

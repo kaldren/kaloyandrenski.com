@@ -2,6 +2,11 @@
 
 All notable changes to kaloyandrenski.com are documented in this file. Entries are grouped by date, newest first, and cover feature-level additions and changes — not every commit.
 
+## 2026-12-03
+
+### Added
+- **Squadstorm section** — the homepage now shows Squadstorm, the agentic development environment Kaloyan built to replace a classic IDE for personal work, with a screenshot, the three steps of building with a squad of agents, and a link to the code on GitHub.
+
 ## 2026-11-29
 
 ### Changed

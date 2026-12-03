@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="public/android-chrome-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="public/android-chrome-512x512.png">
   <link rel="stylesheet" href="public/styles.css?v=3">
-  <link rel="stylesheet" href="public/scifi.css?v=3">
+  <link rel="stylesheet" href="public/scifi.css?v=4">
   <script>
     // Decide before first paint whether the intro video plays: every time the
     // homepage is opened directly (including a reload), but not when arriving
@@ -169,6 +169,49 @@
           </p>
           <a class="btn btn--primary" href="patterns/">Browse the patterns <span aria-hidden="true">&rarr;</span></a>
         </aside>
+      </div>
+    </section>
+
+    <section id="squadstorm" class="section ade">
+      <div class="container">
+        <h2>I built my own dev environment</h2>
+        <div class="ade__layout">
+          <div class="ade__intro">
+            <div class="ade__story">
+              <p class="ade__lead">
+                Squadstorm is my agentic development environment (ADE): a squad of coding agents working
+                side by side in one window.
+              </p>
+              <p class="ade__text">
+                Running agents in a pile of terminal tabs didn't scale, so I built this on my own to solve my
+                own problem. I no longer use a classic IDE for my personal work. Even this section was built
+                in Squadstorm.
+              </p>
+            </div>
+            <div class="ade__flow">
+              <h3 class="ade__flow-title">How I build with it</h3>
+              <ol class="ade__steps">
+                <li class="ade__step">
+                  <strong>Split the work.</strong> Each agent gets its own task and its own git worktree, so
+                  they can't overwrite each other's files.
+                </li>
+                <li class="ade__step">
+                  <strong>Direct the squad.</strong> Claude Code and Codex run in parallel. I see who is
+                  working and who is waiting for me.
+                </li>
+                <li class="ade__step">
+                  <strong>Review and ship.</strong> I read the diffs, commit and push from the same window.
+                </li>
+              </ol>
+            </div>
+            <a class="btn btn--primary ade__link" href="https://github.com/kaldren/Squadstorm" target="_blank"
+              rel="noopener noreferrer">See Squadstorm on GitHub <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <a class="ade__frame" href="public/squadstorm-ide.png" target="_blank" rel="noopener noreferrer">
+            <img class="ade__shot" src="public/squadstorm-ide.png" width="3020" height="1894" loading="lazy"
+              alt="Squadstorm running four Claude Code agents in a two-by-two grid, with a sidebar of five project workspaces showing how many agents are working or waiting in each.">
+          </a>
+        </div>
       </div>
     </section>
 
