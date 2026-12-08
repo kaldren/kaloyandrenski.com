@@ -363,7 +363,7 @@ body.theme-scifi {
   background: linear-gradient(to right, var(--color-neon-violet), transparent);
 }
 
-.theme-scifi .about__bio {
+.theme-scifi :is(.about__bio, .podcasts__intro) {
   color: var(--color-secondary);
 }
 
@@ -537,6 +537,60 @@ body.theme-scifi {
 
   .ade__intro {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Podcasts ---------- */
+
+.theme-scifi .episode {
+  background-color: color-mix(in srgb, var(--color-void-panel) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-neon-blue) 30%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.theme-scifi .episode:hover {
+  border-color: color-mix(in srgb, var(--color-syntax-function) 70%, transparent);
+  box-shadow:
+    0 0 28px color-mix(in srgb, var(--color-syntax-function) 16%, transparent),
+    inset 0 0 28px color-mix(in srgb, var(--color-neon-violet) 8%, transparent);
+}
+
+/* the cover sits in the panel like a lit screen */
+.theme-scifi .episode__player {
+  padding: var(--space-2);
+}
+
+.theme-scifi :is(.episode__play-link, .episode__embed) {
+  border: 1px solid color-mix(in srgb, var(--color-neon-blue) 45%, transparent);
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 0 48px color-mix(in srgb, var(--color-neon-violet) 22%, transparent),
+    0 0 20px color-mix(in srgb, var(--color-neon-blue) 18%, transparent);
+}
+
+.theme-scifi .episode__play {
+  box-shadow: 0 0 24px color-mix(in srgb, var(--color-syntax-function) 45%, transparent);
+}
+
+.theme-scifi .episode__eyebrow,
+.theme-scifi .episode__meta-row dt {
+  color: var(--color-syntax-type);
+}
+
+.theme-scifi .episode__summary {
+  color: color-mix(in srgb, var(--color-code-text) 78%, var(--color-void-panel));
+}
+
+.theme-scifi .episode__wave {
+  color: var(--color-syntax-function);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-neon-blue) 60%, transparent));
+}
+
+@media (min-width: 1024px) {
+  .theme-scifi .episode__player {
+    padding: var(--space-4);
   }
 }
 

@@ -15,7 +15,9 @@ document.querySelectorAll('.episode__play-link[data-youtube-id]').forEach((link)
     const iframe = document.createElement('iframe');
     iframe.className = 'episode__embed';
     iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-    iframe.title = link.getAttribute('aria-label').replace(/^Play /, '');
+    // "Play episode 1: Title" becomes "Episode 1: Title"
+    const label = link.getAttribute('aria-label').replace(/^Play /, '');
+    iframe.title = label.charAt(0).toUpperCase() + label.slice(1);
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 
