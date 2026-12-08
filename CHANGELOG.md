@@ -7,6 +7,26 @@ All notable changes to kaloyandrenski.com are documented in this file. Entries a
 ### Added
 - **Podcasts section** — a new Podcasts section on the homepage, linked from the main nav, shares AI-generated podcast episodes about talks and podcasts worth hearing. Each episode is a dark card with its cover, episode number, summary, length and publish date. Pressing play loads the YouTube player right in the card, so the page doesn't contact YouTube until someone wants to watch. The first episode is "How Anthropic Builds Software Without Writing Code".
 
+## 2026-12-03
+
+### Added
+- **Squadstorm section** — the homepage now shows Squadstorm, the agentic development environment Kaloyan built to replace a classic IDE for personal work, with a screenshot, the three steps of building with a squad of agents, and a link to the code on GitHub.
+
+## 2026-11-29
+
+### Changed
+- **New intro video** — the homepage intro is now a new 10-second video, with a matching still frame behind the "Initialize" button.
+- **Lighter intro** — the intro video is now compressed to a third of its size (1.9 MB) with no visible loss, and only downloads when a visitor clicks "Initialize", so skipping it costs nothing. Visitors with data saver on or a very slow connection go straight to the site.
+
+## 2026-11-28
+
+### Added
+- **Intro video** — opening the homepage now shows a short intro video first, held on its first frame behind an "Initialize" play button. One click plays it with sound, and it fades into the site when it ends. "Skip intro" and Esc are always there, and it doesn't replay when visitors come back to the homepage from another page of the site.
+
+### Changed
+- **Job title** — the homepage now shows the title as "Global Lead AI Solutions Architect", in the hero, the About intro and the page's search description.
+- **Sci-fi homepage** — the homepage is now a dark "agentic grid": glowing circuit traces with light pulses passing between nodes like agents handing off work, a faint digital rain, scanlines, and neon-edged cards. The hero boots up with a typed `agent://` command line, a framed portrait with a scan line and a briefly glitching name. Visitors who ask for reduced motion get a still version.
+
 ## 2026-11-22
 
 ### Changed

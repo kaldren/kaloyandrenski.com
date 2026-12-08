@@ -118,6 +118,26 @@ Each entry on the `/patterns/` page has a hand-written inline SVG diagram. Diagr
 - **Cloud entries** add a provider tag (`--color-primary` fill, `--color-text-on-dark` text, 13.11:1) before the category tag. Their services table reuses the blog table style, with service names as `--color-primary` row headers.
 - **Rest of the page:** category and related-pattern chips are tags (`--radius-sm`, `--font-mono`, `--text-xs`). The "Be careful" callout is `--color-bg-subtle` with a 4px `--color-accent-warm` left border and a `--color-primary` heading. The hero is a dark section like the homepage hero.
 
+### Sci-fi homepage (homepage only, experimental)
+
+The homepage is a dark "agentic grid" surface, styled by `public/scifi.css` (loaded only on the homepage and scoped to `body.theme-scifi`). It is an **explicit, page-scoped exception** to the light surface, the single-shadow rule and the motion rule. The blog, `/agents/` and `/patterns/` pages are unaffected.
+
+- **Tokens:** four additions, used only by `scifi.css` and defined at its top (not in `styles.css`), so a stale cached `styles.css` can't leave the theme without its colors. The homepage links its stylesheets and `scifi.js` with a `?v=` version; bump it whenever those files change.
+
+  | Role | Hex | Custom property |
+  |---|---|---|
+  | Page background | `#020814` | `--color-void` |
+  | Panel surface (cards, frames) | `#061226` | `--color-void-panel` |
+  | Neon accent (borders, traces, glow) | `#3D7BFF` | `--color-neon-blue` |
+  | Neon accent (glow, glitch, rules) | `#A46BFF` | `--color-neon-violet` |
+
+  The code and syntax tokens are reused as accents: `--color-syntax-function` (cyan) for links, labels and focus, and `--color-syntax-type` (mint) for the digital rain and status line. Translucent variants are made with `color-mix()` on these tokens, never new hex values.
+- **Contrast:** body text is `--color-code-text` (about 16:1 on `--color-void-panel`), lead text `--color-secondary`, secondary text `--color-syntax-comment` (above 5:1) and links `--color-syntax-function` (above 8:1). Neon blue and violet are for borders, glows and large text, not small body text. The amber CTA is unchanged.
+- **Background:** one fixed canvas (`.matrix-bg`, `public/scifi.js`) draws circuit traces, light pulses travelling between nodes and a faint digital rain at 30fps. It pauses when the tab is hidden. A CSS veil adds scanlines, a faint grid and a darker centre so text stays readable.
+- **Intro:** a full-screen overlay holds the intro video on its poster frame behind a round play button, the only fully round control on the site. A click plays it with sound, and it fades into the page when it ends. The overlay always has "Skip intro" and Esc. It plays when the homepage is opened directly and is skipped when arriving from another page of the site, with `?nointro`, under reduced motion, or when the visitor has data saver on or a 2G-class connection. The video file is only requested on that click, so skipping costs nothing beyond the poster.
+- **Squadstorm section:** the app screenshot sits in the same corner-bracket frame as the hero portrait, with a stronger violet and blue glow so it is the one lit object in the section. The "How I build with it" steps hang off a mint trace line with glowing nodes. It has no animation of its own, only the standard border and glow hover fade. Below 768px the screenshot crops to its top-left so the window stays readable.
+- **Sanctioned motion (this page only):** the hero boot-in, the typing line and caret, the name glitch, the portrait scan line, the status pulse, the play-button ring and the canvas animation. Glows may use `box-shadow`/`text-shadow` in the neon tokens. Under `prefers-reduced-motion: reduce` all CSS animation is off, the canvas draws a single still frame and the intro does not play.
+
 ### Podcasts section (homepage)
 
 Each episode is a dark card (`--color-primary`, `--radius-md`) in the homepage's `#podcasts` section. From 1024px the card is two columns: the player (3fr) and the details (2fr); below that they stack. No new hex values are introduced.
@@ -128,6 +148,7 @@ Each episode is a dark card (`--color-primary`, `--radius-md`) in the homepage's
 - **Details:** the "EP 01" badge is `--color-accent-warm` with `--color-primary` text (7.93:1). The kind label and the meta labels use `--font-mono` `--text-xs` in `--color-secondary`. The title is `--color-text-on-dark` and the summary `--color-secondary` (7.74:1). "Watch on YouTube" is a `.btn--on-dark`.
 - **Waveform:** a decorative, static SVG of `--color-accent` bars, hidden from screen readers. It never animates.
 - **Embed:** the cover is a plain link to YouTube. Clicking it swaps in the `youtube-nocookie.com` embed, so the page makes no request to YouTube until someone presses play.
+- **On the sci-fi homepage** (`scifi.css`): the card becomes a standard sci-fi panel (`--color-void-panel` with a neon-blue edge and the shared hover glow). The cover sits inset like a lit screen, with a neon-blue edge and a violet and blue glow, and the play button gets a cyan glow. The kind label and meta labels switch to `--color-syntax-type`, the summary to the panel's softened `--color-code-text`, and the intro to `--color-secondary`. The waveform turns `--color-syntax-function` with a neon-blue glow and still never animates.
 
 ### CSS custom properties
 
@@ -160,6 +181,14 @@ Define these once (e.g. in a root stylesheet) and reference them everywhere — 
   --color-syntax-comment: #7E909D;
   --color-syntax-function: #3CC2DE;
   --color-syntax-type: #9FE0C8;
+}
+
+/* sci-fi homepage: defined at the top of scifi.css */
+:root {
+  --color-void: #020814;
+  --color-void-panel: #061226;
+  --color-neon-blue: #3D7BFF;
+  --color-neon-violet: #A46BFF;
 }
 ```
 

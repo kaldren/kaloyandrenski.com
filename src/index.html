@@ -4,19 +4,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kaloyan Drenski — AI Solution Architect</title>
+  <title>Kaloyan Drenski — Agentic AI Architect</title>
   <meta name="description"
-    content="Kaloyan Drenski is a Global AI Solutions Architect focused on Agentic AI &amp; Multi-Agent Systems and Enterprise AI Architecture &amp; Transformation. Explore his background, Microsoft and GitHub certifications.">
+    content="Kaloyan Drenski is a Global Lead AI Solutions Architect focused on Agentic AI &amp; Multi-Agent Systems and Enterprise AI Architecture &amp; Transformation. Explore his background, Microsoft and GitHub certifications.">
   <link rel="icon" type="image/png" sizes="16x16" href="public/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="public/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="public/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="public/android-chrome-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="public/android-chrome-512x512.png">
-  <link rel="stylesheet" href="public/styles.css">
-  <script src="public/podcasts.js" defer></script>
+  <link rel="stylesheet" href="public/styles.css?v=4">
+  <link rel="stylesheet" href="public/scifi.css?v=6">
+  <script>
+    // Decide before first paint whether the intro video plays: every time the
+    // homepage is opened directly (including a reload), but not when arriving
+    // from another page of this site, under reduced motion, with data saver
+    // on or on a 2G-class connection, or with ?nointro.
+    (function () {
+      try {
+        var skip = /[?&]nointro\b/.test(location.search);
+        var internal = document.referrer && new URL(document.referrer).origin === location.origin;
+        var reload = performance.getEntriesByType('navigation')[0];
+        if (reload && reload.type === 'reload') internal = false;
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var net = navigator.connection;
+        var lite = !!net && (net.saveData || /2g/.test(net.effectiveType || ''));
+        if (!skip && !internal && !still && !lite) document.documentElement.classList.add('intro-on');
+      } catch (e) { /* no intro */ }
+    })();
+  </script>
+  <script src="public/scifi.js?v=3" defer></script>
+  <script src="public/podcasts.js?v=1" defer></script>
 </head>
 
-<body>
+<body class="theme-scifi">
+  <div class="intro" id="intro" role="region" aria-label="Intro video">
+    <video class="intro__video" data-src="public/intro.mp4?v=3" poster="public/intro-poster.jpg?v=3" playsinline
+      preload="none" aria-label="Kaloyan Drenski in front of glowing circuit traces"></video>
+    <div class="intro__hud" aria-hidden="true">
+      <span class="intro__rec" data-intro-status>Awaiting input</span>
+      <span>KD-01 // agentic node</span>
+    </div>
+    <div class="intro__gate">
+      <button class="intro__start" type="button" data-intro-start>
+        <span class="intro__start-icon" aria-hidden="true"></span>
+        <span class="intro__start-label">Initialize</span>
+      </button>
+      <p class="intro__hint">Sound on &middot; 10 seconds</p>
+    </div>
+    <div class="intro__controls">
+      <button class="intro__btn intro__btn--sound" type="button" data-intro-sound aria-pressed="true">Sound on</button>
+      <button class="intro__btn" type="button" data-intro-skip>Skip intro &rarr;</button>
+    </div>
+    <div class="intro__progress" aria-hidden="true"></div>
+  </div>
+
+  <canvas class="matrix-bg" aria-hidden="true"></canvas>
+  <div class="matrix-veil" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="site-mark" href="/">Kaloyan Drenski</a>
@@ -36,14 +80,18 @@
   <main>
     <section id="home" class="hero">
       <div class="container hero__inner">
-        <img class="hero__portrait" src="public/me.png" alt="Portrait of Kaloyan Drenski" loading="eager">
+        <div class="hero__frame">
+          <img class="hero__portrait" src="public/me.png" alt="Portrait of Kaloyan Drenski" loading="eager">
+        </div>
         <div class="hero__content">
-          <h1 class="hero__name">Kaloyan Drenski</h1>
-          <p class="hero__title">Global AI Solutions Architect</p>
+          <p class="hero__prompt" aria-hidden="true"><span class="hero__typed" style="--chars: 32">&gt; agent://kaloyan.drenski --boot</span><span class="hero__caret"></span></p>
+          <h1 class="hero__name" data-text="Kaloyan Drenski">Kaloyan Drenski</h1>
+          <p class="hero__title">Global Lead AI Solutions Architect</p>
           <p class="hero__tagline">
             Building agentic AI &amp; multi-agent systems, and leading enterprise AI
             architecture &amp; transformation initiatives.
           </p>
+          <p class="hero__status"><span class="hero__status-dot" aria-hidden="true"></span>Status: online</p>
           <a class="btn btn--cta" href="#contact">Get in touch</a>
         </div>
       </div>
@@ -53,7 +101,7 @@
       <div class="container">
         <h2>About</h2>
         <p class="about__bio">
-          I'm a Global AI Solutions Architect, designing and delivering AI systems that
+          I'm a Global Lead AI Solutions Architect, designing and delivering AI systems that
           hold up in production, not just in demos. My work spans the full lifecycle of
           enterprise AI adoption &mdash; from architecture and platform decisions to hands-on
           delivery &mdash; with a particular focus on the two areas below.
@@ -123,6 +171,49 @@
           </p>
           <a class="btn btn--primary" href="patterns/">Browse the patterns <span aria-hidden="true">&rarr;</span></a>
         </aside>
+      </div>
+    </section>
+
+    <section id="squadstorm" class="section ade">
+      <div class="container">
+        <h2>I built my own dev environment</h2>
+        <div class="ade__layout">
+          <div class="ade__intro">
+            <div class="ade__story">
+              <p class="ade__lead">
+                Squadstorm is my agentic development environment (ADE): a squad of coding agents working
+                side by side in one window.
+              </p>
+              <p class="ade__text">
+                Running agents in a pile of terminal tabs didn't scale, so I built this on my own to solve my
+                own problem. I no longer use a classic IDE for my personal work. Even this website was built
+                in <strong>Squadstorm</strong>.
+              </p>
+            </div>
+            <div class="ade__flow">
+              <h3 class="ade__flow-title">How I build with it</h3>
+              <ol class="ade__steps">
+                <li class="ade__step">
+                  <strong>Split the work.</strong> Each agent gets its own task and its own git worktree, so
+                  they can't overwrite each other's files.
+                </li>
+                <li class="ade__step">
+                  <strong>Direct the squad.</strong> Claude Code and Codex run in parallel. I see who is
+                  working and who is waiting for me.
+                </li>
+                <li class="ade__step">
+                  <strong>Review and ship.</strong> I read the diffs, commit and push from the same window.
+                </li>
+              </ol>
+            </div>
+            <a class="btn btn--primary ade__link" href="https://github.com/kaldren/Squadstorm" target="_blank"
+              rel="noopener noreferrer">See Squadstorm on GitHub <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <a class="ade__frame" href="public/squadstorm-ide.png" target="_blank" rel="noopener noreferrer">
+            <img class="ade__shot" src="public/squadstorm-ide.png" width="3020" height="1894" loading="lazy"
+              alt="Squadstorm running four Claude Code agents in a two-by-two grid, with a sidebar of five project workspaces showing how many agents are working or waiting in each.">
+          </a>
+        </div>
       </div>
     </section>
 
