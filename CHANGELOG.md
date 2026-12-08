@@ -2,6 +2,11 @@
 
 All notable changes to kaloyandrenski.com are documented in this file. Entries are grouped by date, newest first, and cover feature-level additions and changes — not every commit.
 
+## 2026-12-08
+
+### Added
+- **Podcasts section** — a new Podcasts section on the homepage, linked from the main nav, shares AI-generated podcast episodes about talks and podcasts worth hearing. Each episode is a dark card with its cover, episode number, summary, length and publish date. Pressing play loads the YouTube player right in the card, so the page doesn't contact YouTube until someone wants to watch. The first episode is "How Anthropic Builds Software Without Writing Code".
+
 ## 2026-11-22
 
 ### Changed

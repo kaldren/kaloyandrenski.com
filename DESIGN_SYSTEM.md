@@ -118,6 +118,17 @@ Each entry on the `/patterns/` page has a hand-written inline SVG diagram. Diagr
 - **Cloud entries** add a provider tag (`--color-primary` fill, `--color-text-on-dark` text, 13.11:1) before the category tag. Their services table reuses the blog table style, with service names as `--color-primary` row headers.
 - **Rest of the page:** category and related-pattern chips are tags (`--radius-sm`, `--font-mono`, `--text-xs`). The "Be careful" callout is `--color-bg-subtle` with a 4px `--color-accent-warm` left border and a `--color-primary` heading. The hero is a dark section like the homepage hero.
 
+### Podcasts section (homepage)
+
+Each episode is a dark card (`--color-primary`, `--radius-md`) in the homepage's `#podcasts` section. From 1024px the card is two columns: the player (3fr) and the details (2fr); below that they stack. No new hex values are introduced.
+
+- **Cover art:** 16:9 images on a `--color-primary` background, so the cover blends into the card. The label in the top-left reads "AI PODCAST" in Amber Flame, the title is in the middle-left, and the site name is at the bottom-left. The bottom-right and top-right corners stay empty for the play button and the duration.
+- **Play button:** a `--color-secondary` square (`--radius-md`, not round) with a `--color-primary` play icon (7.74:1), in the cover's bottom-right corner. On hover or focus it switches to `--color-text-on-dark` and scales slightly, and the cover zooms 3%, like the focus cards. The focus ring is `--color-secondary`, drawn inside the cover.
+- **Duration chip:** `--font-mono` `--text-xs`, `--color-secondary` text and a 1px border, at the cover's top-right corner.
+- **Details:** the "EP 01" badge is `--color-accent-warm` with `--color-primary` text (7.93:1). The kind label and the meta labels use `--font-mono` `--text-xs` in `--color-secondary`. The title is `--color-text-on-dark` and the summary `--color-secondary` (7.74:1). "Watch on YouTube" is a `.btn--on-dark`.
+- **Waveform:** a decorative, static SVG of `--color-accent` bars, hidden from screen readers. It never animates.
+- **Embed:** the cover is a plain link to YouTube. Clicking it swaps in the `youtube-nocookie.com` embed, so the page makes no request to YouTube until someone presses play.
+
 ### CSS custom properties
 
 Define these once (e.g. in a root stylesheet) and reference them everywhere — no hardcoded hex values in component CSS.
