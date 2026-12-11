@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-labelledby="routing-title">
+  <title id="routing-title">Routing: a router model classifies the request and sends it down exactly one of three routes, refunds, technical support or general questions, each with its own prompt and tools, and the chosen route writes the answer; a request the router is unsure about goes to a person.</title>
+  <defs>
+    <marker id="routing-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrowhead" d="M0 0 L10 5 L0 10 Z"/></marker>
+    <marker id="routing-arrow-main" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrowhead arrowhead--main" d="M0 0 L10 5 L0 10 Z"/></marker>
+  </defs>
+
+  <g class="node node--io"><rect x="14" y="140" width="104" height="60" rx="8"/><text class="node-label" x="66" y="161">Request</text><text class="node-sub" x="66" y="181">from a customer</text></g>
+  <g class="node node--model"><rect x="150" y="130" width="124" height="80" rx="8"/><text class="node-label" x="212" y="160">Router</text><text class="node-sub" x="212" y="182">classify</text></g>
+
+  <g class="node node--model"><rect x="330" y="42" width="140" height="56" rx="8"/><text class="node-label" x="400" y="61">Refunds</text><text class="node-sub" x="400" y="81">order tools</text></g>
+  <g class="node node--model"><rect x="330" y="142" width="140" height="56" rx="8"/><text class="node-label" x="400" y="161">Tech support</text><text class="node-sub" x="400" y="181">docs · logs</text></g>
+  <g class="node node--model"><rect x="330" y="242" width="140" height="56" rx="8"/><text class="node-label" x="400" y="261">General</text><text class="node-sub" x="400" y="281">small model</text></g>
+
+  <g class="node node--io"><rect x="530" y="140" width="124" height="60" rx="8"/><text class="node-label" x="592" y="161">Answer</text><text class="node-sub" x="592" y="181">from one route</text></g>
+  <g class="node node--human"><rect x="150" y="262" width="124" height="44" rx="8"/><text class="node-label" x="212" y="284">Person</text></g>
+
+  <path class="edge edge--main" d="M118 170 H148" marker-end="url(#routing-arrow-main)"/>
+  <path class="edge edge--main" d="M274 170 C302 170 300 70 328 70" marker-end="url(#routing-arrow-main)"/>
+  <path class="edge edge--main" d="M274 170 H328" marker-end="url(#routing-arrow-main)"/>
+  <path class="edge edge--main" d="M274 170 C302 170 300 270 328 270" marker-end="url(#routing-arrow-main)"/>
+  <path class="edge edge--main" d="M470 70 C500 70 498 160 528 160" marker-end="url(#routing-arrow-main)"/>
+  <path class="edge edge--main" d="M470 170 H528" marker-end="url(#routing-arrow-main)"/>
+  <path class="edge edge--main" d="M470 270 C500 270 498 180 528 180" marker-end="url(#routing-arrow-main)"/>
+  <path class="edge edge--optional" d="M212 210 V260" marker-end="url(#routing-arrow)"/>
+
+  <text class="edge-label" x="400" y="24">exactly one route runs</text>
+  <text class="edge-label" x="246" y="240">unsure</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-labelledby="augmented-llm-title">
+  <title id="augmented-llm-title">Augmented LLM: a model at the centre sends queries to search and gets passages back, calls tools and reads their results, and saves to and recalls from memory, then writes the answer.</title>
+  <defs>
+    <marker id="augmented-llm-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrowhead" d="M0 0 L10 5 L0 10 Z"/></marker>
+    <marker id="augmented-llm-arrow-main" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrowhead arrowhead--main" d="M0 0 L10 5 L0 10 Z"/></marker>
+  </defs>
+
+  <g class="node node--tool"><rect x="196" y="10" width="120" height="60" rx="8"/><text class="node-label" x="256" y="31">Search</text><text class="node-sub" x="256" y="51">retrieval</text></g>
+  <g class="node node--tool"><rect x="364" y="10" width="120" height="60" rx="8"/><text class="node-label" x="424" y="31">Tools</text><text class="node-sub" x="424" y="51">APIs · MCP</text></g>
+  <g class="node node--io"><rect x="14" y="130" width="104" height="60" rx="8"/><text class="node-label" x="66" y="151">Input</text><text class="node-sub" x="66" y="171">request</text></g>
+  <g class="node node--model"><rect x="220" y="120" width="240" height="80" rx="8"/><text class="node-label" x="340" y="150">Model</text><text class="node-sub" x="340" y="172">decide · answer</text></g>
+  <g class="node node--io"><rect x="564" y="130" width="104" height="60" rx="8"/><text class="node-label" x="616" y="151">Output</text><text class="node-sub" x="616" y="171">answer</text></g>
+  <g class="node node--store"><rect x="280" y="240" width="120" height="60" rx="2"/><text class="node-label" x="340" y="261">Memory</text><text class="node-sub" x="340" y="281">save · recall</text></g>
+
+  <path class="edge edge--main" d="M118 160 H218" marker-end="url(#augmented-llm-arrow-main)"/>
+  <path class="edge edge--main" d="M460 160 H562" marker-end="url(#augmented-llm-arrow-main)"/>
+  <path class="edge" d="M246 120 V72" marker-end="url(#augmented-llm-arrow)"/>
+  <path class="edge" d="M266 70 V118" marker-end="url(#augmented-llm-arrow)"/>
+  <path class="edge" d="M414 120 V72" marker-end="url(#augmented-llm-arrow)"/>
+  <path class="edge" d="M434 70 V118" marker-end="url(#augmented-llm-arrow)"/>
+  <path class="edge" d="M330 200 V238" marker-end="url(#augmented-llm-arrow)"/>
+  <path class="edge" d="M350 240 V202" marker-end="url(#augmented-llm-arrow)"/>
+
+  <text class="edge-label" x="180" y="98">query · passages</text>
+  <text class="edge-label" x="494" y="98">call · result</text>
+  <text class="edge-label" x="512" y="275">the model decides when</text>
+  <text class="edge-label" x="512" y="295">to use each one</text>
+</svg>

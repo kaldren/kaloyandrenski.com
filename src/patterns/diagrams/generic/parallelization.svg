@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-labelledby="parallelization-title">
+  <title id="parallelization-title">Parallelization: the request goes to three model calls at the same time, each handling a different part of the task or, for voting, the same task; code merges the results or counts the votes, and a flagged result blocks the output.</title>
+  <defs>
+    <marker id="parallelization-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrowhead" d="M0 0 L10 5 L0 10 Z"/></marker>
+    <marker id="parallelization-arrow-main" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrowhead arrowhead--main" d="M0 0 L10 5 L0 10 Z"/></marker>
+  </defs>
+
+  <g class="node node--io"><rect x="14" y="140" width="104" height="60" rx="8"/><text class="node-label" x="66" y="161">Request</text><text class="node-sub" x="66" y="181">one task</text></g>
+
+  <g class="node node--model"><rect x="170" y="42" width="140" height="56" rx="8"/><text class="node-label" x="240" y="61">Call A</text><text class="node-sub" x="240" y="81">answer the user</text></g>
+  <g class="node node--model"><rect x="170" y="142" width="140" height="56" rx="8"/><text class="node-label" x="240" y="161">Call B</text><text class="node-sub" x="240" y="181">screen for abuse</text></g>
+  <g class="node node--model"><rect x="170" y="242" width="140" height="56" rx="8"/><text class="node-label" x="240" y="261">Call C</text><text class="node-sub" x="240" y="281">check the facts</text></g>
+
+  <g class="node node--check"><rect x="370" y="130" width="140" height="80" rx="8"/><text class="node-label" x="440" y="160">Aggregate</text><text class="node-sub" x="440" y="182">merge · vote</text></g>
+  <g class="node node--io"><rect x="560" y="140" width="104" height="60" rx="8"/><text class="node-label" x="612" y="161">Output</text><text class="node-sub" x="612" y="181">combined</text></g>
+  <g class="node node--io"><rect x="370" y="262" width="140" height="44" rx="8"/><text class="node-label" x="440" y="284">Blocked</text></g>
+
+  <path class="edge edge--main" d="M118 170 C142 170 144 70 168 70" marker-end="url(#parallelization-arrow-main)"/>
+  <path class="edge edge--main" d="M118 170 H168" marker-end="url(#parallelization-arrow-main)"/>
+  <path class="edge edge--main" d="M118 170 C142 170 144 270 168 270" marker-end="url(#parallelization-arrow-main)"/>
+  <path class="edge edge--main" d="M310 70 C340 70 338 160 368 160" marker-end="url(#parallelization-arrow-main)"/>
+  <path class="edge edge--main" d="M310 170 H368" marker-end="url(#parallelization-arrow-main)"/>
+  <path class="edge edge--main" d="M310 270 C340 270 338 180 368 180" marker-end="url(#parallelization-arrow-main)"/>
+  <path class="edge edge--main" d="M510 170 H558" marker-end="url(#parallelization-arrow-main)"/>
+  <path class="edge edge--optional" d="M440 210 V260" marker-end="url(#parallelization-arrow)"/>
+
+  <text class="edge-label" x="240" y="24">all three run at once</text>
+  <text class="edge-label" x="534" y="114">voting: give all three the same task</text>
+  <text class="edge-label" x="474" y="240">flagged</text>
+</svg>
