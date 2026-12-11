@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" role="img" aria-labelledby="ai-gateway-for-agents-azure-title">
+  <title id="ai-gateway-for-agents-azure-title">AI Gateway for agents on Azure: a user asks the concierge agent on Container Apps, which hands order questions to the orders agent over a direct A2A call; every model call goes through a model alias on AI Gateway to Foundry, and every tool call goes through an allow-listed MCP server on AI Gateway to the shop MCP server.</title>
+  <defs>
+    <marker id="ai-gateway-for-agents-azure-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrowhead" d="M0 0 L10 5 L0 10 Z"/></marker>
+    <marker id="ai-gateway-for-agents-azure-arrow-main" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="arrowhead arrowhead--main" d="M0 0 L10 5 L0 10 Z"/></marker>
+  </defs>
+
+  <g class="zone"><rect x="116" y="10" width="574" height="420" rx="8"/><text class="zone-label" x="126" y="20">Azure subscription</text></g>
+  <g class="zone zone--inner"><rect x="130" y="40" width="200" height="370" rx="8"/><text class="zone-label" x="140" y="50">Container Apps</text></g>
+  <g class="zone zone--inner"><rect x="360" y="40" width="170" height="370" rx="8"/><text class="zone-label" x="370" y="50">AI Gateway</text></g>
+
+  <g class="node node--human"><rect x="14" y="98" width="84" height="44" rx="8"/><text class="node-label" x="56" y="120">User</text></g>
+  <g class="node node--agent"><rect x="160" y="80" width="140" height="80" rx="8"/><text class="node-label" x="230" y="110">Concierge</text><text class="node-sub" x="230" y="132">answer · delegate</text></g>
+  <g class="node node--agent"><rect x="160" y="210" width="140" height="60" rx="8"/><text class="node-label" x="230" y="231">Orders Agent</text><text class="node-sub" x="230" y="251">order lookups</text></g>
+  <g class="node node--tool"><rect x="160" y="330" width="140" height="60" rx="8"/><text class="node-label" x="230" y="351">Shop MCP</text><text class="node-sub" x="230" y="371">MCP server</text></g>
+  <g class="node node--check"><rect x="380" y="90" width="130" height="60" rx="8"/><text class="node-label" x="445" y="111">Model Alias</text><text class="node-sub" x="445" y="131">auth · limits</text></g>
+  <g class="node node--check"><rect x="380" y="210" width="130" height="60" rx="8"/><text class="node-label" x="445" y="231">MCP Servers</text><text class="node-sub" x="445" y="251">allow-listed tools</text></g>
+  <g class="node node--model"><rect x="566" y="90" width="110" height="60" rx="8"/><text class="node-label" x="621" y="111">Foundry</text><text class="node-sub" x="621" y="131">model deployment</text></g>
+
+  <path class="edge edge--main" d="M98 120 H158" marker-end="url(#ai-gateway-for-agents-azure-arrow-main)"/>
+  <path class="edge edge--main" d="M300 120 H378" marker-end="url(#ai-gateway-for-agents-azure-arrow-main)"/>
+  <path class="edge edge--main" d="M510 120 H564" marker-end="url(#ai-gateway-for-agents-azure-arrow-main)"/>
+  <path class="edge" d="M300 140 C340 140 340 230 378 230" marker-end="url(#ai-gateway-for-agents-azure-arrow)"/>
+  <path class="edge" d="M300 230 C340 230 340 140 378 140" marker-end="url(#ai-gateway-for-agents-azure-arrow)"/>
+  <path class="edge edge--main" d="M300 250 H378" marker-end="url(#ai-gateway-for-agents-azure-arrow-main)"/>
+  <path class="edge edge--main" d="M445 270 V360 H302" marker-end="url(#ai-gateway-for-agents-azure-arrow-main)"/>
+  <path class="edge" d="M200 160 V208" marker-end="url(#ai-gateway-for-agents-azure-arrow)"/>
+
+  <text class="edge-label" x="258" y="188">a2a, direct</text>
+  <text class="edge-label" x="403" y="348">shared key</text>
+  <text class="edge-label" x="621" y="172">managed identity</text>
+</svg>

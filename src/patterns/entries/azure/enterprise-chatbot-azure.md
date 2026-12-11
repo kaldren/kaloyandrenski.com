@@ -32,7 +32,7 @@ services:
   - name: Application Insights
     role: Traces each chat turn from the web app through the agent and its tool calls.
 implements: [retrieval-augmented-generation]
-related: [multi-agent-orchestration-azure]
+related: [multi-agent-orchestration-azure, ai-gateway-for-agents-azure]
 ---
 
 ## Scenario
