@@ -16,6 +16,7 @@ The fields always appear in this order:
 | `figure` | **(build)** The diagram caption: 1–2 sentences describing what the diagram shows, in the order the eye follows it. |
 | `caution` | **(build)** One paragraph, 2–3 sentences. Name the way this pattern usually fails, then say what to do about it. It is plain text, so no markdown or links. |
 | `related` | **(build)** 1–3 slugs of other entries in any track, as a YAML list (`[prompt-chaining, orchestrator-workers]`). Links go both ways. Don't list cloud entries that implement this pattern; the build links those automatically under "In the cloud". |
+| `demo` | Optional, last. The `https://github.com/<owner>/<repo>` URL of a working demo of this entry. **(build)** checks the URL and renders the standard Demo section after the body: a heading, one line and a "View the demo on GitHub" button. Never write a demo section or button by hand, and don't repeat the repo under Learn more. |
 
 Quote a value with `"…"` only if YAML needs it, for example when it contains `: ` or starts with a special character.
 

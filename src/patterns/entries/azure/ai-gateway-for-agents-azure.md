@@ -19,13 +19,14 @@ services:
     role: Collects OpenTelemetry traces from both agents, so one trace follows a question across the A2A hop, the model calls and the tool calls.
 implements: [augmented-llm, routing]
 related: [multi-agent-orchestration-azure, enterprise-chatbot-azure]
+demo: https://github.com/kaldren/ai-gw-demo
 ---
 
 ## Scenario
 
 Once several teams build agents, every agent ends up with its own model keys, its own copy of the tool connections and no shared limits. Nobody can say which agent spent the tokens, and swapping a model means changing code. Azure AI Gateway, generally available since November 2026 as its own product next to API Management, puts one managed endpoint in front of models and MCP tools. Each agent gets an augmented model, with a model and tools, and the gateway routes the model name it asks for to the right deployment.
 
-This design follows Microsoft's AI Gateway docs and quickstart: a Foundry provider, a registered model, an alias and API keys or Entra access. On top of it, I add two agents and an MCP server on Container Apps, built and tested in my [ai-gw-demo](https://github.com/kaldren/ai-gw-demo) repo, to answer one design question: which agent traffic should go through the gateway? Model and tool calls do. Agent-to-agent calls don't, because AI Gateway has no A2A support yet.
+This design follows Microsoft's AI Gateway docs and quickstart: a Foundry provider, a registered model, an alias and API keys or Entra access. On top of it, I add two agents and an MCP server on Container Apps, built and tested in my demo below, to answer one design question: which agent traffic should go through the gateway? Model and tool calls do. Agent-to-agent calls don't, because AI Gateway has no A2A support yet.
 
 ## How it works
 
@@ -55,66 +56,9 @@ This design follows Microsoft's AI Gateway docs and quickstart: a Foundry provid
 - The gateway itself is free up to 10,000 requests a month. Above that it costs $500 a month per gateway with 10 million requests included, plus $20 per extra million. Paid billing starts on January 1, 2027.
 - Set token limits per agent identity, and a cost limit on estimated spend where you need a budget. Count every model and tool call: one agent question can be several gateway requests.
 
-## Deploy it
-
-A Bicep sketch of the piece people most often get wrong: giving each agent only the gateway access its job needs, one alias and one MCP server, instead of a gateway-wide key. It is a sketch, not a full deployment.
-
-```bicep
-param gatewayName string
-param modelAlias string
-param toolServerName string
-param agentPrincipalId string
-@description('ID of the AI Gateway Models User role, as listed in the AI Gateway docs')
-param modelsUserRoleId string
-@description('ID of the AI Gateway Tools User role, as listed in the AI Gateway docs')
-param toolsUserRoleId string
-
-resource gateway 'Microsoft.ApiManagement/aigateways@2026-11-01' existing = {
-  name: gatewayName
-}
-
-resource workspace 'Microsoft.ApiManagement/aigateways/workspaces@2026-11-01' existing = {
-  parent: gateway
-  name: 'default'
-}
-
-resource alias 'Microsoft.ApiManagement/aigateways/workspaces/aliases@2026-11-01' existing = {
-  parent: workspace
-  name: modelAlias
-}
-
-resource toolServer 'Microsoft.ApiManagement/aigateways/workspaces/toolServers@2026-11-01' existing = {
-  parent: workspace
-  name: toolServerName
-}
-
-// Least privilege: this agent may call this one model alias...
-resource agentModelAccess 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  scope: alias
-  name: guid(alias.id, agentPrincipalId, modelsUserRoleId)
-  properties: {
-    principalId: agentPrincipalId
-    principalType: 'ServicePrincipal'
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', modelsUserRoleId)
-  }
-}
-
-// ...and the tools on this one MCP server, and nothing else on the gateway.
-resource agentToolAccess 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  scope: toolServer
-  name: guid(toolServer.id, agentPrincipalId, toolsUserRoleId)
-  properties: {
-    principalId: agentPrincipalId
-    principalType: 'ServicePrincipal'
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', toolsUserRoleId)
-  }
-}
-```
-
 ## Learn more
 
 - [What is AI Gateway?](https://learn.microsoft.com/azure/ai-gateway/overview), the product overview.
 - [AI Gateway concepts](https://learn.microsoft.com/azure/ai-gateway/concepts), on providers, aliases, federated MCP servers and the three access relationships.
 - [AI Gateway and Azure API Management service](https://learn.microsoft.com/azure/ai-gateway/compare-api-management-service), on when to use which, or both.
 - [Azure AI Gateway is now generally available](https://techcommunity.microsoft.com/blog/integrationsonazureblog/azure-ai-gateway-is-now-generally-available-ship-faster-stay-in-control/4572644), the launch post with pricing, regions and what is still in preview.
-- [ai-gw-demo](https://github.com/kaldren/ai-gw-demo), my demo repo with the Bicep for the gateway, both agents and the MCP server, and the test cases behind this design.

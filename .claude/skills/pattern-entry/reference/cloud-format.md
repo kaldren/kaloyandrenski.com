@@ -18,8 +18,11 @@ The fields always appear in this order:
 | `services` | **(build)** At least two entries, each with a `name` (the current official product name, e.g. "Azure Cosmos DB", "Microsoft Foundry") and a `role` (one sentence on what it does *in this architecture*). List them in request-flow order, then supporting services such as identity and monitoring. The build renders them as the "<Provider> services" table. |
 | `implements` | **(build)** 1 or more slugs of generic patterns, as a YAML list. Each must be in the generic track. The build adds the link back on the generic pattern. |
 | `related` | **(build)** 0–3 slugs of other entries in any track, as a YAML list. Use `[]` for none. Links go both ways. |
+| `demo` | Optional, last. The `https://github.com/<owner>/<repo>` URL of a working demo of this entry. **(build)** checks the URL and renders the standard Demo section after the body: a heading, one line and a "View the demo on GitHub" button. Never write a demo section or button by hand, and don't repeat the repo under Learn more. |
 
 ## Body: seven sections, in this order **(build)**
+
+"Deploy it" is optional; every other section is required.
 
 ```markdown
 ## Scenario
@@ -56,6 +59,7 @@ Use no other `##` headings. There's no scene title.
 - 2–4 bullets: what drives the bill (usually model tokens), how to cap it, and how to measure it per unit of work.
 
 ### Deploy it
+- Optional. Leave it out when the entry has a `demo`: the demo repo holds the real deployment, so the page stays short.
 - One sentence saying what the sketch shows, then one fenced block in the provider's usual IaC. Use `bicep` for Azure; Terraform (`hcl`) for Google Cloud or AWS unless told otherwise.
 - Show the single piece people most often get wrong, such as an identity, a role assignment or a policy, not a full deployment. Say it's a sketch.
 - Use real resource types and an API version you have seen in the provider's docs. Pass anything you can't verify, such as a role ID, as a parameter with a `@description`.

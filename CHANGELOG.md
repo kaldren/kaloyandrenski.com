@@ -2,6 +2,12 @@
 
 All notable changes to kaloyandrenski.com are documented in this file. Entries are grouped by date, newest first, and cover feature-level additions and changes — not every commit.
 
+## 2026-12-11
+
+### Added
+- **AI Gateway architecture** — the Azure track on the patterns page now shows Azure AI Gateway in front of Foundry models and MCP tools for agents on Container Apps.
+- **Demo button on patterns** — a pattern or cloud architecture with a working demo now gets a Demo section with a "View the demo on GitHub" button, the same on every entry. The first is the AI Gateway architecture.
+
 ## 2026-12-08
 
 ### Added

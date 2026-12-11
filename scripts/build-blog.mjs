@@ -522,8 +522,8 @@ function crewRegion(crew) {
 // plus one track per cloud. Each track has its own categories, number prefix and entry
 // format, and its entries live in entries/<track>/ with diagrams in diagrams/<track>/.
 
-// Every entry has exactly these "##" sections, in this order, per format. Keep in sync
-// with the pattern-entry skill.
+// Every entry has these "##" sections, in this order, per format. A section listed in
+// `optional` may be left out. Keep in sync with the pattern-entry skill.
 const FORMATS = {
   pattern: {
     needs: 'title, category, order, summary, figure and caution',
@@ -533,6 +533,7 @@ const FORMATS = {
   cloud: {
     needs: 'title, category, order, summary, figure, caution, services and implements',
     sections: ['Scenario', 'How it works', 'Security and identity', 'Reliability and operations', 'Cost', 'Deploy it', 'Learn more'],
+    optional: ['Deploy it'],
     sceneTitle: false,
   },
 };
@@ -603,11 +604,13 @@ function demoteHeadings(html) {
 function checkSections(file, content, format) {
   const tokens = marked.lexer(content).filter((t) => t.type !== 'space');
   const found = tokens.filter((t) => t.type === 'heading' && t.depth <= 2).map((t) => `${'#'.repeat(t.depth)} ${t.text.trim()}`);
-  const expected = format.sections.map((h) => `## ${h}`);
+  const optional = format.optional ?? [];
+  const expected = format.sections.filter((h) => !optional.includes(h) || found.includes(`## ${h}`)).map((h) => `## ${h}`);
   if (found.join('\n') !== expected.join('\n')) {
+    const hint = optional.length ? ` (${optional.map((h) => `"## ${h}"`).join(', ')} may be left out)` : '';
     throw new BuildError(
       file,
-      `body sections must be exactly, in order: ${expected.map((h) => `"${h}"`).join(', ')}; found ${found.length ? found.map((h) => `"${h}"`).join(', ') : 'none'}`,
+      `body sections must be exactly, in order: ${format.sections.map((h) => `"## ${h}"`).join(', ')}${hint}; found ${found.length ? found.map((h) => `"${h}"`).join(', ') : 'none'}`,
     );
   }
   if (format.sceneTitle) {
@@ -698,6 +701,13 @@ function readEntry(file, track) {
   } else if (data.services != null || data.implements != null) {
     throw new BuildError(file, '"services" and "implements" are only for cloud tracks');
   }
+  let demo = null;
+  if (data.demo != null) {
+    demo = typeof data.demo === 'string' ? data.demo.trim() : '';
+    if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+(?:\/\S*)?$/.test(demo)) {
+      throw new BuildError(file, 'frontmatter "demo" must be the https://github.com/<owner>/<repo> URL of the demo repository');
+    }
+  }
   checkSections(file, parsed.content, format);
   const diagram = readDiagram(path.join(patternsDir, 'diagrams', track.id, `${slug}.svg`), slug, track.id);
   return {
@@ -715,6 +725,7 @@ function readEntry(file, track) {
     services,
     implements: implementsList,
     implementedBy: [],
+    demo,
     diagram,
     html: demoteHeadings(marked.parse(parsed.content)),
   };
@@ -913,6 +924,18 @@ function servicesTable(e) {
   ].join('\n');
 }
 
+// Every entry with a working demo gets the same section and button, after the body.
+function demoSection(e) {
+  const id = `${escapeHtml(e.slug)}-demo`;
+  return [
+    `<section class="pattern-demo" aria-labelledby="${id}">`,
+    `<h4 class="pattern-demo__title" id="${id}">Demo</h4>`,
+    `<p>A working demo of this ${e.track.format === 'cloud' ? 'architecture' : 'pattern'}, with its code and setup steps, is on GitHub.</p>`,
+    `<a class="btn btn--primary pattern-demo__link" href="${escapeHtml(e.demo)}" target="_blank" rel="noopener noreferrer">View the demo on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>`,
+    `</section>`,
+  ].join('\n');
+}
+
 function patternArticle(e, data) {
   const id = escapeHtml(e.slug);
   const words = [e.title, e.aliases ?? '', e.summary, e.figure, e.category.name, e.track.name, ...(e.services ?? []).map((s) => s.name)];
@@ -937,6 +960,7 @@ function patternArticle(e, data) {
     `<div class="post-body pattern__body">`,
     e.html,
     `</div>`,
+    e.demo ? demoSection(e) : '',
     `<aside class="pattern-caution" aria-label="Be careful">`,
     `<p class="pattern-caution__title">Be careful</p>`,
     `<p>${escapeHtml(e.caution)}</p>`,

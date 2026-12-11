@@ -58,6 +58,7 @@ Copy [templates/diagram.svg](templates/diagram.svg) to the diagram path. Then:
 
 ## 5. Cross-link
 
+- **`demo`:** if the user has a working demo repo for this entry, set `demo:` to its GitHub URL. The build renders the same Demo section and button for every entry that has one. Read the repo first and base the entry on what it really does. In a cloud entry with a demo, leave out "Deploy it".
 - **`related`:** 0–3 entries a reader of this one should read next, in any track. Add this entry's slug to their `related` lists too, so the links go both ways. Keep every list at 3 or fewer.
 - **`implements`** (cloud entries only): the generic patterns this architecture builds. The build adds the "In the cloud" link back on each generic pattern automatically, so don't edit those entries for it. If the architecture implements an idea that has no generic entry yet, say so in your report and suggest writing it.
 
@@ -82,6 +83,7 @@ Copy [templates/diagram.svg](templates/diagram.svg) to the diagram path. Then:
 - [ ] The main path is `edge--main`; failure, optional and re-plan flows are `edge--optional`.
 - [ ] Code follows its format's conventions: Python helpers for generic entries, Bicep (or the provider's IaC) for cloud entries.
 - [ ] `related` links go both ways, with 3 or fewer per entry.
+- [ ] A demo repo, if there is one, is in `demo`, not written as a section, a button or a Learn more link.
 - [ ] Every link is verified, or marked `TODO`.
 - [ ] The build passes, and the diagram has no overlaps at either width.
 
