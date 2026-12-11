@@ -1,106 +1,64 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { test } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 // ?nointro skips the homepage intro video so it doesn't cover the links under test.
 const homePageUrl = `${pathToFileURL(
   path.resolve(__dirname, '../src/index.html'),
 ).toString()}?nointro`;
 
-test('test', async ({ page }) => {
+const certifications = [
+  'Microsoft Frontier Transformation Engineer',
+  'Microsoft Certified: Agentic AI Business Solutions Architect',
+  'Microsoft Certified: Azure Solutions Architect Expert',
+  'Microsoft Certified: DevOps Engineer Expert',
+  'Microsoft Certified: Azure AI Apps and Agents Developer Associate',
+  'Microsoft Certified: Azure Developer Associate',
+  'Microsoft Certified: Azure Administrator Associate',
+  'Microsoft Certified: Azure AI Fundamentals',
+  'Microsoft Certified: Azure Fundamentals',
+  'GitHub Copilot',
+];
+
+// External links open in a new tab. The test only checks that each one opens the
+// right address, so those tabs get an empty stand-in page instead of loading the
+// real site. That keeps the test fast and independent of LinkedIn and Microsoft
+// Learn being up, which made it time out in CI. The homepage itself is a file://
+// URL, so every http(s) page load here is one of those tabs; fonts and other
+// subresources still load normally.
+test.beforeEach(async ({ context }) => {
+  await context.route(/^https?:\/\//, (route) =>
+    route.request().isNavigationRequest()
+      ? route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>stub</title>' })
+      : route.continue(),
+  );
+});
+
+async function expectNewTab(page: Page, link: Locator) {
+  const href = await link.getAttribute('href');
+  expect(href).toMatch(/^https:\/\//);
+  const [popup] = await Promise.all([page.waitForEvent('popup'), link.click()]);
+  await popup.waitForLoadState('domcontentloaded');
+  expect(popup.url()).toBe(new URL(href!).toString());
+  await popup.close();
+}
+
+test('homepage links work', async ({ page }) => {
   await page.goto(homePageUrl);
+
   await page.getByRole('link', { name: 'Get in touch' }).click();
-  const page1Promise = page.waitForEvent('popup');
-  await page.getByRole('link', { name: 'View the source' }).click();
-  const page1 = await page1Promise;
-  const page2Promise = page.waitForEvent('popup');
-  await page.getByRole('link', { name: 'LinkedIn' }).click();
-  const page2 = await page2Promise;
-  const page3Promise = page.waitForEvent('popup');
-  await page.getByRole('link', { name: 'System Shogun' }).click();
-  const page3 = await page3Promise;
+  await expect(page).toHaveURL(/#contact$/);
+
+  await expectNewTab(page, page.getByRole('link', { name: 'View the source' }));
+  await expectNewTab(page, page.getByRole('link', { name: 'LinkedIn' }));
+  await expectNewTab(page, page.getByRole('link', { name: 'System Shogun' }));
+
   await page.getByRole('link', { name: 'About' }).click();
   await page.getByRole('link', { name: 'Certifications' }).click();
-  const page4Promise = page.waitForEvent('popup');
-  await page
-    .getByRole('link', {
-      name: 'View certification details',
-      description: 'Microsoft Frontier Transformation Engineer',
-    })
-    .click();
-  const page4 = await page4Promise;
-  const page5Promise = page.waitForEvent('popup');
-  await page
-    .getByRole('link', {
-      name: 'View certification details',
-      description:
-        'Microsoft Certified: Agentic AI Business Solutions Architect',
-    })
-    .click();
-  const page5 = await page5Promise;
-  const page6Promise = page.waitForEvent('popup');
-  await page
-    .getByRole('link', {
-      name: 'View certification details',
-      description: 'Microsoft Certified: Azure Solutions Architect Expert',
-    })
-    .click();
-  const page6 = await page6Promise;
-  const page7Promise = page.waitForEvent('popup');
-  await page
-    .getByRole('link', {
-      name: 'View certification details',
-      description: 'Microsoft Certified: DevOps Engineer Expert',
-    })
-    .click();
-  const page7 = await page7Promise;
-  const page8Promise = page.waitForEvent('popup');
-  await page
-    .getByRole('link', {
-      name: 'View certification details',
-      description:
-        'Microsoft Certified: Azure AI Apps and Agents Developer Associate',
-    })
-    .click();
-  const page8 = await page8Promise;
-  const page9Promise = page.waitForEvent('popup');
-  await page
-    .getByRole('link', {
-      name: 'View certification details',
-      description: 'Microsoft Certified: Azure Developer Associate',
-    })
-    .click();
-  const page9 = await page9Promise;
-  const page10Promise = page.waitForEvent('popup');
-  await page
-    .getByRole('link', {
-      name: 'View certification details',
-      description: 'Microsoft Certified: Azure Administrator Associate',
-    })
-    .click();
-  const page10 = await page10Promise;
-  const page11Promise = page.waitForEvent('popup');
-  await page
-    .getByRole('link', {
-      name: 'View certification details',
-      description: 'Microsoft Certified: Azure AI Fundamentals',
-    })
-    .click();
-  const page11 = await page11Promise;
-  const page12Promise = page.waitForEvent('popup');
-  await page
-    .getByRole('link', {
-      name: 'View certification details',
-      description: 'Microsoft Certified: Azure Fundamentals',
-    })
-    .click();
-  const page12 = await page12Promise;
-  const page13Promise = page.waitForEvent('popup');
-  await page
-    .getByRole('link', {
-      name: 'View certification details',
-      description: 'GitHub Copilot',
-    })
-    .click();
-  const page13 = await page13Promise;
+  for (const certification of certifications) {
+    await expectNewTab(
+      page,
+      page.getByRole('link', { name: 'View certification details', description: certification }),
+    );
+  }
 });
